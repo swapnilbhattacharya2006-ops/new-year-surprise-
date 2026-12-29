@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>37 Little Pieces of Us ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --violet: #b9a6d9;
+    --deep-violet: #695580;
+    --light-violet: #f0eafa;
+    --green: #a8c5a2;
+    --deep-green: #54745d;
+    --light-green: #e8f0e5;
+    --cream: #fbfaf7;
+    --text: #48434c;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 10% 10%, #e9ddf8 0%, transparent 35%),
+        radial-gradient(circle at 90% 70%, #e1eddf 0%, transparent 35%),
+        #fbfaf7;
+}
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--deep-violet);
+}
+
+.nav-note {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--deep-green);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 88vh;
+    padding: 70px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-tag {
+    background: #e8f0e5;
+    color: var(--deep-green);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    animation: fadeUp 1s ease both;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 92px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--deep-violet);
+    animation: fadeUp 1.2s ease both;
+}
+
+.hero h1 span {
+    display: block;
+    font-style: italic;
+    color: #91aa8b;
+}
+
+.hero-description {
+    max-width: 570px;
+    line-height: 1.9;
+    color: #77717d;
+    font-size: 15px;
+    margin-top: 25px;
+    animation: fadeUp 1.4s ease both;
+}
+
+.hero-button {
+    margin-top: 38px;
+    text-decoration: none;
+    color: white;
+    background: var(--deep-violet);
+    padding: 15px 30px;
+    border-radius: 40px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: var(--deep-green);
+    transform: translateY(-4px);
+}
+
+.hero-heart {
+    margin-top: 50px;
+    font-size: 24px;
+    color: #a88fc8;
+    animation: heartbeat 2s infinite;
+}
+
+/* SECTION INTRO */
+
+.memories {
+    padding: 90px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading small {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--deep-green);
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 500;
+    color: var(--deep-violet);
+    margin-top: 15px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #817b84;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* MEMORY GRID */
+
+.memory-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.memory-card {
+    background: rgba(255,255,255,.78);
+    padding: 13px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(93, 76, 111, .08);
+    border: 1px solid rgba(185,166,217,.2);
+    transition: .4s ease;
+    overflow: hidden;
+    animation: fadeUp .8s ease both;
+}
+
+.memory-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 20px 45px rgba(93, 76, 111, .15);
+}
+
+.photo-frame {
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e9e1f3;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    /* Pixelated memory reveal */
+    image-rendering: pixelated;
+    filter: blur(12px) saturate(.6);
+    transform: scale(1.08);
+    animation: photoReveal 2s ease forwards;
+}
+
+.memory-card:nth-child(3n) .photo-frame img {
+    animation-delay: .3s;
+}
+
+.memory-card:nth-child(3n + 1) .photo-frame img {
+    animation-delay: .1s;
+}
+
+.memory-card:nth-child(3n + 2) .photo-frame img {
+    animation-delay: .5s;
+}
+
+.memory-text {
+    padding: 20px 12px 17px;
+    text-align: center;
+}
+
+.memory-number {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #91aa8b;
+    margin-bottom: 10px;
+}
+
+.memory-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--deep-violet);
+    margin-bottom: 10px;
+}
+
+.memory-text p {
+    font-size: 12px;
+    color: #817b84;
+    line-height: 1.8;
+}
+
+/* SPECIAL MESSAGE */
+
+.love-letter {
+    margin: 100px auto;
+    max-width: 850px;
+    padding: 65px 35px;
+    background: linear-gradient(135deg, #eee6f7, #e8f0e5);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(93,76,111,.08);
+}
+
+.love-letter .small-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--deep-green);
+}
+
+.love-letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 52px);
+    font-weight: 500;
+    color: var(--deep-violet);
+    margin: 22px 0;
+}
+
+.love-letter p {
+    max-width: 620px;
+    margin: auto;
+    font-size: 14px;
+    line-height: 2.1;
+    color: #69616f;
+}
+
+.signature {
+    margin-top: 30px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 25px;
+    color: var(--deep-green);
+}
+
+/* FINAL SECTION */
+
+.final-section {
+    text-align: center;
+    padding: 80px 20px 100px;
+}
+
+.final-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 65px);
+    color: var(--deep-violet);
+    font-weight: 500;
+}
+
+.final-section p {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 2;
+    color: #817b84;
+}
+
+.final-heart {
+    font-size: 35px;
+    margin-top: 25px;
+    color: #a98fc8;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #eee8f5;
+    color: #766b81;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATIONS */
+
+@keyframes photoReveal {
+    0% {
+        filter: blur(12px) saturate(.5);
+        transform: scale(1.08);
+    }
+    100% {
+        filter: blur(0) saturate(1);
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+}
+
+@media (max-width: 580px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    .nav-note {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero {
+        min-height: 80vh;
+    }
+
+    .memories {
+        padding: 60px 5%;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .photo-frame {
+        height: 320px;
+    }
+
+    .love-letter {
+        margin: 60px 15px;
+        padding: 45px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Us, Always ♡</div>
+    <div class="nav-note">A LITTLE NEW YEAR SURPRISE</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-tag">✧ A NEW CHAPTER · 2027 ✧</div>
+
+    <h1>
+        37 Little Pieces
+        <span>of Us.</span>
+    </h1>
+
+    <p class="hero-description">
+        Another year is about to begin, and before it does,
+        I wanted to remind you of something beautiful —
+        every little moment with you has become
+        one of my favourite memories.
+    </p>
+
+    <a href="#memories" class="hero-button">
+        Explore Our Memories ↓
+    </a>
+
+    <div class="hero-heart">♡</div>
+
+</section>
+
+
+<!-- MEMORIES -->
+
+<section class="memories" id="memories">
+
+    <div class="section-heading">
+        <small>OUR LITTLE UNIVERSE</small>
+
+        <h2>Moments I Keep Forever</h2>
+
+        <p>
+            Thirty-seven photographs, countless feelings,
+            and one beautiful story that belongs to us.
+        </p>
+    </div>
+
+
+    <div class="memory-grid">
+
+        <!-- MEMORY 01 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic1.jpeg" alt="Our memory 1">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 01</div>
+                <h3>Where It All Begins</h3>
+                <p>Every beautiful story has a beginning. I am glad ours happened.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 02 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic2.jpeg" alt="Our memory 2">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 02</div>
+                <h3>Your Favourite Smile</h3>
+                <p>Your smile has a way of making even ordinary days feel special.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 03 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic3.jpeg" alt="Our memory 3">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 03</div>
+                <h3>A Little Happiness</h3>
+                <p>Some moments are small, but the happiness they bring is endless.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 04 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic4.jpeg" alt="Our memory 4">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 04</div>
+                <h3>My Favourite Person</h3>
+                <p>Out of all the people in this world, you are my favourite.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 05 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic5.jpeg" alt="Our memory 5">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 05</div>
+                <h3>Little Adventures</h3>
+                <p>Even the simplest adventure becomes unforgettable with you.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 06 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic6.jpeg" alt="Our memory 6">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 06</div>
+                <h3>Just Us</h3>
+                <p>Sometimes, being together is all the happiness I need.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 07 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic7.jpeg" alt="Our memory 7">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 07</div>
+                <h3>Beautiful Chaos</h3>
+                <p>Our silly moments are some of the most precious ones.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 08 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic8.jpeg" alt="Our memory 8">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 08</div>
+                <h3>Time Stands Still</h3>
+                <p>There are moments when I wish time would simply pause.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 09 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic9.jpeg" alt="Our memory 9">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 09</div>
+                <h3>My Happy Place</h3>
+                <p>Somehow, you make every place feel a little more like home.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 10 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic10.jpeg" alt="Our memory 10">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 10</div>
+                <h3>Little Things</h3>
+                <p>It is the little things about us that mean the most to me.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 11 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic11.jpeg" alt="Our memory 11">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 11</div>
+                <h3>Another Favourite</h3>
+                <p>One more moment I would choose to live all over again.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 12 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic12.jpeg" alt="Our memory 12">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 12</div>
+                <h3>Our Kind of Magic</h3>
+                <p>Nothing extraordinary, just something wonderfully ours.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 13 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic13.jpeg" alt="Our memory 13">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 13</div>
+                <h3>Sweet Memories</h3>
+                <p>Some memories never fade. They just become more precious.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 14 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic14.jpeg" alt="Our memory 14">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 14</div>
+                <h3>My Favourite View</h3>
+                <p>No beautiful view can compete with the happiness you bring.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 15 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic15.jpeg" alt="Our memory 15">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 15</div>
+                <h3>Endless Smiles</h3>
+                <p>I hope we never run out of reasons to smile together.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 16 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic16.jpeg" alt="Our memory 16">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 16</div>
+                <h3>Little Forever</h3>
+                <p>If I could keep one feeling forever, it would be this.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 17 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic17.jpeg" alt="Our memory 17">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 17</div>
+                <h3>My Lucky Day</h3>
+                <p>Every day feels a little luckier with you in it.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 18 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic18.jpeg" alt="Our memory 18">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 18</div>
+                <h3>Our Little World</h3>
+                <p>A world of our own, filled with laughter and love.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 19 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic19.jpeg" alt="Our memory 19">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 19</div>
+                <h3>Always Worth It</h3>
+                <p>Every little effort feels worth it when it comes to us.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 20 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic20.jpeg" alt="Our memory 20">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 20</div>
+                <h3>Just One More</h3>
+                <p>I will never get tired of making memories with you.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 21 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic21.jpeg" alt="Our memory 21">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 21</div>
+                <h3>Soft Moments</h3>
+                <p>Some moments feel like a warm hug for the heart.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 22 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic22.jpeg" alt="Our memory 22">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 22</div>
+                <h3>My Person</h3>
+                <p>Thank you for being the person I can be myself around.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 23 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic23.jpeg" alt="Our memory 23">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 23</div>
+                <h3>Golden Memories</h3>
+                <p>Some days become golden simply because you were there.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 24 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic24.jpeg" alt="Our memory 24">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 24</div>
+                <h3>My Favourite Hello</h3>
+                <p>And somehow, every goodbye makes me look forward to hello.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 25 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic25.jpeg" alt="Our memory 25">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 25</div>
+                <h3>Beautifully Us</h3>
+                <p>Not perfect, not ordinary, just beautifully and wonderfully us.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 26 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic26.jpeg" alt="Our memory 26">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 26</div>
+                <h3>Little Miracles</h3>
+                <p>I never knew ordinary moments could mean so much.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 27 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic27.jpeg" alt="Our memory 27">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 27</div>
+                <h3>My Safe Place</h3>
+                <p>Thank you for making my heart feel understood.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 28 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic28.jpeg" alt="Our memory 28">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 28</div>
+                <h3>Forever Smiling</h3>
+                <p>Here is to a thousand more smiles just like this.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 29 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic29.jpeg" alt="Our memory 29">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 29</div>
+                <h3>Our Favourite Story</h3>
+                <p>My favourite story is still the one we are writing together.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 30 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic30.jpeg" alt="Our memory 30">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 30</div>
+                <h3>More Than Words</h3>
+                <p>Some feelings are too beautiful to fit into words.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 31 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic31.jpeg" alt="Our memory 31">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 31</div>
+                <h3>One More Chapter</h3>
+                <p>I cannot wait to discover what the next chapter brings.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 32 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic32.jpeg" alt="Our memory 32">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 32</div>
+                <h3>Always Special</h3>
+                <p>You make even the smallest things feel unforgettable.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 33 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic33.jpeg" alt="Our memory 33">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 33</div>
+                <h3>My Favourite Feeling</h3>
+                <p>It is that peaceful happiness I feel when I am with you.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 34 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic34.jpeg" alt="Our memory 34">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 34</div>
+                <h3>To More Adventures</h3>
+                <p>May we always find new places and reasons to laugh.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 35 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic35.jpeg" alt="Our memory 35">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 35</div>
+                <h3>My Constant</h3>
+                <p>Through changing days, I hope we keep choosing each other.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 36 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic36.jpeg" alt="Our memory 36">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 36</div>
+                <h3>And Still, You</h3>
+                <p>After every little moment, you are still my favourite person.</p>
+            </div>
+        </article>
+
+        <!-- MEMORY 37 -->
+        <article class="memory-card">
+            <div class="photo-frame">
+                <img src="pic37.jpeg" alt="Our memory 37">
+            </div>
+            <div class="memory-text">
+                <div class="memory-number">MEMORY 37</div>
+                <h3>To Be Continued...</h3>
+                <p>This is not the last memory. It is just the beginning of many more.</p>
+            </div>
+        </article>
+
+    </div>
+
+
+    <!-- LOVE LETTER -->
+
+    <section class="love-letter">
+
+        <div class="small-title">A LITTLE NOTE FOR YOU</div>
+
+        <h2>Dear My Most Favourite Person </h2>
+
+        <p>
+            As this year comes to an end, I just want you to know
+            how grateful I am to have you in my life.
+
+            <br><br>
+
+            We have laughed,cried,faught made memories, had silly moments,
+            and created a thousand little reasons to smile.
+
+            <br><br>
+
+            I do not know exactly what the coming year will bring,
+            but I know one thing — I want more memories with you.
+            More laughter, more adventures, more random conversations,
+            and more beautiful ordinary days❤️❤️🫂🥰🙃
+
+            <br><br>
+
+            Thank you for being my whole world🌏
+            You are not one of the most beautiful chapters of my life.
+            you are my whole life😊.
+
+            After all those beautiful lines, i want to say sorry for all my faults , silly behaviour ,and cringe things.
+
+            And THANK YOU SOOOO MUCH for everything you do for me ......🫂
+
+            <br><br>
+
+            Happy New Year, my love.
+            Let's make 2027 another beautiful chapter of us.
+        </p>
+
+        <div class="signature">
+            With all my love, always ♡
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- ENDING -->
+
+<section class="final-section">
+
+    <h2>Here's to Us.</h2>
+
+    <p>
+        365 new days. 12 new months.
+        Countless new memories to make.
+        <br>
+        And still, my favourite person is you.
+    </p>
+
+    <div class="final-heart">♡</div>
+
+</section>
+
+
+<footer>
+    MADE WITH LOVE · FOR MY FAVOURITE PERSON · 2027 ♡
+</footer>
+
+</body>
+</html>
